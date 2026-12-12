@@ -25,11 +25,11 @@ period 18.
 ```mermaid
 flowchart TD
   PC["Computer or controller"] -- "Wi-Fi, UDP 9090" --> MOD["Wi-Fi module AFW121T"]
-  MOD -- "UART 460800 baud,<br/>DMA0 channel 5" --> RING["Receive ring 4 KB"]
+  MOD -- "UART 460800 baud,<br/>DMA0 channel 5" --> RING["Receive ring,<br/>4 KB"]
   RING -- "main loop" --> PROTO["Parser and protocol handler"]
   PROTO --> PANEL["Display buffer"]
   PROTO --> FLASH["SPI flash"]
-  PROTO --> TXR["Transmit ring 2 KB"]
+  PROTO --> TXR["Transmit ring,<br/>2 KB"]
   TXR -- "UART interrupt" --> MOD
 ```
 

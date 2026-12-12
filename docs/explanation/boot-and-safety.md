@@ -14,17 +14,25 @@ Status labels are explained in [Measurements](../reference/measurements.md#statu
 
 ```mermaid
 flowchart TD
-    B1["Power on or reset:<br/>bootloader CL_IAP V0.3,<br/>clock 108 MHz,<br/>delay 70-150 ms"] --> B2{{"SPI flash answers<br/>1001 times the same?"}}
-    B2 -->|"no: software reset"| B1
-    B2 -->|yes| B3["Start watchdog,<br/>about 10 s"]
-    B3 --> B4{{"Update ordered at<br/>0x08001800?"}}
-    B4 -->|yes| B5{{"Checksum of the<br/>image right?"}}
-    B5 -->|yes| B6["Copy image from<br/>SPI flash to<br/>0x08002000"]
-    B4 -->|no| J["Jump to 0x08002000<br/>without any check"]
-    B5 -->|no| J
-    B6 --> J
-    J --> APP["Application: factory or<br/>custom firmware"]
+    A["Bootloader"] --> B{{"SPI flash right?"}}
+    B -->|"no: reset"| A
+    B -->|yes| C{{"Update waiting?"}}
+    C -->|yes| D{{"Checksum right?"}}
+    D -->|yes| E["Copy the image"]
+    C -->|no| F["Jump to the<br/>application"]
+    D -->|no| F
+    E --> F
 ```
+
+1. After power-on or a reset, the bootloader `CL_IAP` V0.3 sets the clock to 108 MHz and waits 70 to
+   150 ms.
+2. It reads the JEDEC ID of the SPI flash 1001 times. If the answers differ, or if the ID stands for
+   an unsuitable size, it resets the MCU, and the start begins again.
+3. It starts the watchdog with a time of about 10 s.
+4. It looks for an update order at 0x08001800. If there is one and the checksum of the image is
+   right, it copies the image from the SPI flash to 0x08002000.
+5. It jumps to the application at 0x08002000 without any check. This is the factory or the custom
+   firmware.
 
 The bootloader behavior is From the code; the sizes and contents of its memory areas are Verified.
 

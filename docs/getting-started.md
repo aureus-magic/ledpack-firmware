@@ -9,7 +9,7 @@ The path from here to an installed firmware:
 
 ```mermaid
 flowchart TD
-    A["Identify the board"] --> B["Connect the ST-Link"]
+    A["Identify the board"] --> B["Connect the<br/>ST-Link"]
     B --> C["Back up both<br/>flash chips"]
     C --> D["Run from SRAM"]
     D -->|"power cut"| E["Factory firmware again"]
