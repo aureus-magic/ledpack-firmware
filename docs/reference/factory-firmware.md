@@ -79,20 +79,16 @@ header, so the built-in default layout applies, which is the one in this table.
 
 ## Start sequence
 
-```mermaid
-flowchart TD
-    A["Power on or reset"] --> B["Bootloader CL_IAP<br/>see Boot and safety"]
-    B --> C["Vector table, watchdog 10 s,<br/>1 ms tick"]
-    C --> D["Wait for the 32 kHz crystal:<br/>2000 ms time-out"]
-    D --> E["SPI flash: read the JEDEC ID<br/>about 10,000 times"]
-    E --> F{"SW1 held<br/>for 3 s?"}
-    F -->|yes| G["Reset settings and programs<br/>after the release"]
-    F -->|no| H["Load fonts, settings, programs"]
-    G --> H
-    H --> I["Start J5 and the Wi-Fi module"]
-    I --> J["Start the panel"]
-    J --> K["Main loop"]
-```
+1. Power on or reset. The bootloader `CL_IAP` runs first; see
+   [Boot and safety](../explanation/boot-and-safety.md).
+2. Vector table, watchdog of 10 s, 1 ms tick.
+3. Wait for the 32 kHz crystal, with a time-out of 2000 ms.
+4. SPI flash: read the JEDEC ID about 10,000 times.
+5. Check SW1. If it is held for 3 s, reset the settings and programs after the release.
+6. Load fonts, settings, and programs.
+7. Start J5 and the Wi-Fi module.
+8. Start the panel.
+9. Main loop.
 
 | Step | Detail | Status |
 |---|---|---|

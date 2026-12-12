@@ -25,18 +25,10 @@ Hardware](https://github.com/aureus-magic/led-space-wifi-backpack/blob/main/docs
 ## Block diagram
 
 ```mermaid
-flowchart LR
-    PB["5 V power bank"] --> PAN["Panel 5 V rail"]
-    PAN --> REG["U8 regulator"]
-    REG --> V33["3.3 V rail"]
-    V33 --> MCU
-    V33 --> WIFI
-    V33 --> NOR
-    WIFI["U4 Wi-Fi module<br/>AFW121T"] <-->|"USART1 + reset"| MCU["U5 MCU<br/>GD32F105RBT6"]
+flowchart TD
+    WIFI["U4 Wi-Fi module<br/>AFW121T"] <-->|"USART1, reset"| MCU["U5 MCU<br/>GD32F105RBT6"]
     NOR["U7 SPI flash<br/>16 MB"] <-->|SPI0| MCU
-    SW["SW1 button"] --> MCU
-    J4["J4 SWD"] <--> MCU
-    J5["J5 UART"] <--> MCU
+    CON["SW1 button<br/>J4 SWD<br/>J5 UART"] --- MCU
     MCU -->|"14 HUB75E signals, 3.3 V"| BUF["U1, U2 buffers<br/>5 V"]
     BUF --> COL["24 column drivers<br/>ICN2037BP"]
     BUF --> ROW["8 row drivers<br/>TC7258GN"]
@@ -44,7 +36,9 @@ flowchart LR
     ROW --> LED
 ```
 
-That U8 is the 3.3 V regulator is Inferred: its marking isn't readable.
+The diagram shows the signals. The power takes another path: the power bank feeds the 5 V rail of
+the panel, and U8 makes 3.3 V from it for the MCU, the Wi-Fi module, and the SPI flash (see
+[Power](#power)). That U8 is this regulator is Inferred: its marking isn't readable.
 
 ## Controller board parts
 

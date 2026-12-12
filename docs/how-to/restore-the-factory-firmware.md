@@ -42,7 +42,7 @@ keep working. You can repeat both steps or install the custom firmware again.
 
 ```mermaid
 flowchart TD
-    A{"Did you ever upload an item<br/>with the custom firmware?"}
+    A{{"Did you ever upload an item<br/>with the custom firmware?"}}
     A -->|"yes, or not sure"| B["Step 1: SPI flash<br/>over Wi-Fi"]
     B --> C["Step 2: MCU flash<br/>over SWD"]
     A -->|"no"| C

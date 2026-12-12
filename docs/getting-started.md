@@ -8,13 +8,12 @@ comes back. Plan about an hour, most of it for the wiring and the backup.
 The path from here to an installed firmware:
 
 ```mermaid
-flowchart LR
-    A["Identify<br/>the board"] --> B["Connect<br/>the ST-Link"]
-    B --> C["Back up<br/>both flash chips"]
+flowchart TD
+    A["Identify the board"] --> B["Connect the ST-Link"]
+    B --> C["Back up both<br/>flash chips"]
     C --> D["Run from SRAM"]
-    D -->|"power cut"| E["Factory firmware<br/>again"]
-    D --> F["Install"]
-    F --> G["First start"]
+    D -->|"power cut"| E["Factory firmware again"]
+    D --> F["Install, then<br/>first start"]
 ```
 
 This page covers everything up to "Run from SRAM". The install guide covers the rest.

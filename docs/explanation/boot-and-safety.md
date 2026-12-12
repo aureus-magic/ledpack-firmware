@@ -14,18 +14,16 @@ Status labels are explained in [Measurements](../reference/measurements.md#statu
 
 ```mermaid
 flowchart TD
-    P["Power on or reset"] --> B1["Bootloader CL_IAP V0.3<br/>clock 108 MHz, delay 70-150 ms"]
-    B1 --> B2{"SPI flash answers<br/>1001 times the same?"}
-    B2 -->|no| RST["Software reset"]
-    RST --> B1
-    B2 -->|yes| B3["Start watchdog, about 10 s"]
-    B3 --> B4{"Update ordered at<br/>0x08001800?"}
+    B1["Power on or reset:<br/>bootloader CL_IAP V0.3,<br/>clock 108 MHz,<br/>delay 70-150 ms"] --> B2{{"SPI flash answers<br/>1001 times the same?"}}
+    B2 -->|"no: software reset"| B1
+    B2 -->|yes| B3["Start watchdog,<br/>about 10 s"]
+    B3 --> B4{{"Update ordered at<br/>0x08001800?"}}
+    B4 -->|yes| B5{{"Checksum of the<br/>image right?"}}
+    B5 -->|yes| B6["Copy image from<br/>SPI flash to<br/>0x08002000"]
     B4 -->|no| J["Jump to 0x08002000<br/>without any check"]
-    B4 -->|yes| B5{"Checksum of the<br/>image right?"}
     B5 -->|no| J
-    B5 -->|yes| B6["Copy image from SPI flash<br/>to 0x08002000"]
     B6 --> J
-    J --> APP["Application:<br/>factory or custom firmware"]
+    J --> APP["Application: factory or<br/>custom firmware"]
 ```
 
 The bootloader behavior is From the code; the sizes and contents of its memory areas are Verified.

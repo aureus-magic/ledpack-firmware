@@ -71,11 +71,11 @@ Details: [Hardware](docs/reference/hardware.md).
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   C["Computer or<br/>microcontroller"] -- "Wi-Fi, UDP 9090" --> W["Wi-Fi module<br/>AFW121T"]
-  W -- "UART 460800 baud<br/>DMA" --> M["MCU GD32F105<br/>108 MHz"]
+  W -- "UART 460800 baud, DMA" --> M["MCU GD32F105<br/>108 MHz"]
   M <-- "SPI" --> F["SPI flash 16 MB<br/>library, settings"]
-  M -- "HUB75E<br/>timers and DMA" --> P["LED panel<br/>64 × 64, 1/32 scan"]
+  M -- "HUB75E, timers and DMA" --> P["LED panel<br/>64 × 64, 1/32 scan"]
 ```
 
 The firmware has one main loop, two interrupts, no operating system and no vendor library.

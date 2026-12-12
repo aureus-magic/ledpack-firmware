@@ -23,12 +23,10 @@ period 18.
 ## The path of a packet
 
 ```mermaid
-flowchart LR
+flowchart TD
   PC["Computer or controller"] -- "Wi-Fi, UDP 9090" --> MOD["Wi-Fi module AFW121T"]
-  MOD -- "UART 460800 baud" --> DMA["DMA0 channel 5"]
-  DMA --> RING["Receive ring 4 KB"]
-  RING --> PARSE["Parser, main loop"]
-  PARSE --> PROTO["Protocol handler"]
+  MOD -- "UART 460800 baud,<br/>DMA0 channel 5" --> RING["Receive ring 4 KB"]
+  RING -- "main loop" --> PROTO["Parser and protocol handler"]
   PROTO --> PANEL["Display buffer"]
   PROTO --> FLASH["SPI flash"]
   PROTO --> TXR["Transmit ring 2 KB"]

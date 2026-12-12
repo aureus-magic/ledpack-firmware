@@ -87,7 +87,7 @@ When plane 0 of a new row is latched, the interrupt sets E itself, while the pan
 The CPU starts a shift and is then free. Three timers and one DMA channel do the rest.
 
 ```mermaid
-flowchart LR
+flowchart TD
   T5["TIMER5<br/>one pulse = slot length"] -->|interrupt| ISR["Slot interrupt"]
   ISR -->|GPIO writes| PB["OE, LAT, A to D"]
   ISR -->|starts| T1["TIMER1<br/>one pulse = 65 CLK edges"]
@@ -228,12 +228,11 @@ TIMER5 ends each slot. Its interrupt has the highest priority and does the follo
 
 ```mermaid
 flowchart TD
-  A["OE off"] --> B["LAT pulse, address A to D"]
-  B --> C{"new row?"}
+  B["OE off, LAT pulse, address A to D"] --> C{{"new row?"}}
   C -->|yes| D["set E, wait 1 us dark"]
   C -->|no| E["OE on, start TIMER5"]
   D --> E
-  E --> F{"on-time"}
+  E --> F{{"on-time?"}}
   F -->|"below 160 ticks"| G["wait, OE off, start next shift"]
   F -->|"160 ticks to about one shift"| H["start next shift, wait, OE off"]
   F -->|longer| I["start next shift, return with OE on"]

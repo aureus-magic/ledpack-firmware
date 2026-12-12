@@ -223,10 +223,10 @@ picture was not measured. What happens before step 1 is in
 ## Main loop
 
 ```mermaid
-flowchart LR
-    A["Feed<br/>watchdog"] --> B["net_poll()<br/>receive, commands,<br/>module states"]
+flowchart TD
+    A["Feed the watchdog"] --> B["net_poll()<br/>receive, commands,<br/>module states"]
     B --> C["play_poll()<br/>TTL, next frame,<br/>power cap"]
-    C --> D["disp_poll()<br/>refresh rate<br/>once a second"]
+    C --> D["disp_poll()<br/>refresh rate"]
     D --> E["button()<br/>SW1"]
     E --> A
 ```

@@ -86,11 +86,11 @@ Settings and catalog each have two copies, A and B. One is in use. A change is w
 one and becomes valid with its last step:
 
 ```mermaid
-flowchart LR
-    A["Erase the copy<br/>not in use"] --> B["Write the<br/>entries"]
-    B --> C["Write the header:<br/>magic, sequence number + 1,<br/>CRC-32"]
+flowchart TD
+    A["Erase the copy<br/>not in use"] --> B["Write the entries"]
+    B --> C["Write the header:<br/>magic, sequence<br/>number + 1, CRC-32"]
     C --> D["Read back<br/>and check"]
-    D --> E["Use the<br/>new copy"]
+    D --> E["Use the new copy"]
 ```
 
 At the start, the firmware checks both copies and takes the valid one with the higher sequence number.
