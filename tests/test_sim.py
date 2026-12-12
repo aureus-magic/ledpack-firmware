@@ -155,9 +155,8 @@ def main():
         sim.shows([0] * N, "dark (no base)")
         lossy.play(ids)
         sim.shows(still, "the still clip")
-        lossy.fill(0x00FF00, ttl=300)
+        ledfw.Dev("127.0.0.1", sim.port).fill(0x00FF00, ttl=1000)  # no proxy: lost replies could outlast the ttl
         sim.shows([0x00FF00] * N, "green")
-        time.sleep(0.45)
         sim.shows([0] * N, "dark after the ttl")
         dev.call(ledfw.CMD["base"], struct.pack("<H", ids))
         sim.shows(still, "the base item")
