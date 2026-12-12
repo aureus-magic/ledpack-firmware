@@ -170,8 +170,8 @@ describes how each value was measured.
 | [`tests/`](tests/) | Offline tests with a firmware simulator and a simulated programmer |
 | [`docs/`](docs/) | Documentation and [raw measurement data](docs/reference/data/) |
 
-On macOS, a build with the xPack GNU Arm Embedded GCC 15.2.1-1.1 reproduces the prebuilt images
-byte for byte. See [Build and test](docs/how-to/build-and-test.md).
+On macOS and on Linux, a build with the xPack GNU Arm Embedded GCC 15.2.1-1.1 reproduces the prebuilt
+images byte for byte. See [Build and test](docs/how-to/build-and-test.md).
 
 ## Project status
 

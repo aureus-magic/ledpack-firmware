@@ -24,8 +24,8 @@ First public release, for the controller board EX-YW-V01S02 (GD32F105RBT6) with 
   - Button SW1: status screen, and reset of the Wi-Fi name and password.
   - Watchdog, and a fault handler that switches the panel off.
 - **Prebuilt images**: `fw_flash.bin` for the MCU flash, and `fw_test.bin`, `fw_ram.bin`, and
-  `fw_probe.bin`, which run from SRAM. The build with xPack GNU Arm Embedded GCC 15.2.1-1.1 on macOS
-  reproduces them byte for byte.
+  `fw_probe.bin`, which run from SRAM. The build with xPack GNU Arm Embedded GCC 15.2.1-1.1 reproduces
+  them byte for byte on macOS and on Linux.
 - **Driver** `driver/ledfw.py`: command line and Python API in one file, standard library only. It
   shows and stores pictures and animations, manages the library, and changes the settings.
 - **Tools** for an ST-Link and OpenOCD: backup of the MCU flash and of the SPI flash, start of an image

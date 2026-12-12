@@ -132,7 +132,7 @@ How to read it:
 | Failed or missing SPI flash chip | endless reset in the bootloader | the same | From the code |
 | **Openness** | | | |
 | Source code | not public | in this repository, MIT license | Verified |
-| Reproducible build | not possible | yes, byte for byte with the named compiler on macOS; the Linux build was not compared | Verified |
+| Reproducible build | not possible | yes, byte for byte with the named compiler on macOS and on Linux | Verified |
 | Protocol description | [unofficial, first repository](https://github.com/aureus-magic/led-space-wifi-backpack) | [Protocol](../reference/protocol.md), [Data formats](../reference/data-formats.md) | Verified |
 
 ## Size and purpose

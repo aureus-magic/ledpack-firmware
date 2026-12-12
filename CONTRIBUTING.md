@@ -17,8 +17,8 @@ Remove private data first; see [Private data](#private-data).
 
 You need xPack GNU Arm Embedded GCC 15.2.1-1.1
 ([release page](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v15.2.1-1.1)).
-With this version, the build on macOS reproduces the images in `firmware/prebuilt/` byte for byte
-(Verified). CI compares the Linux build and reports a difference as a warning.
+With this version, the build on macOS and on Linux reproduces the images in `firmware/prebuilt/` byte
+for byte (Verified). CI builds them on Linux and fails if an image differs.
 
 ```bash
 TOOLCHAIN="$HOME/xpack-arm-none-eabi-gcc-15.2.1-1.1/bin" sh firmware/build.sh

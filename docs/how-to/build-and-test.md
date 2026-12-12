@@ -13,7 +13,8 @@ You do not need to build anything to use the firmware: `firmware/prebuilt/` cont
 | The simulator and the tests | A C compiler named `cc`, Python 3.9 or later |
 | A test on the device | An ST-Link V2 connected to J4 and OpenOCD: see [Get started](../getting-started.md) |
 
-Run all commands from the repository root. The builds and tests on this page ran on macOS (Verified).
+Run all commands from the repository root. The build and the automatic tests ran on macOS and on
+Ubuntu 24.04, the test on the device on macOS only (Verified).
 
 ## Build the images
 
@@ -52,9 +53,8 @@ disassembly (`.lst`), and the stack use of each function (`.su`).
 The linker scripts also stop the build if code, data, and bit planes overlap or reach the stack.
 
 **`DIFFERS from`** is a note, not an error. With unchanged sources, compiler version 15.2.1-1.1 gives
-exactly the published images on macOS (Verified); another version can give different bytes, and the
-Linux build was not compared. After a change of
-the sources, the images differ in any case.
+exactly the published images on macOS and on Linux (Verified); another version can give different bytes.
+After a change of the sources, the images differ in any case.
 
 To check the prebuilt images themselves:
 

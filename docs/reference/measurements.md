@@ -353,9 +353,11 @@ These tests run on a computer without a backpack. They check the logic, not the 
 `test_sim.py` takes an optional number as the seed for the losses (default 7). The proxy drops about
 200 datagrams in a run. The exact count depends on the timing of the run, also with the same seed.
 
+The tests pass on macOS with Python 3.9 and 3.13 and on Ubuntu 24.04 with Python 3.9 and 3.13 (Verified).
+
 | Build | Result | Status |
 |---|---|---|
-| xPack GNU Arm Embedded GCC 15.2.1-1.1 | Reproduces all four prebuilt images byte for byte on macOS. The Linux build was not compared | Verified |
+| xPack GNU Arm Embedded GCC 15.2.1-1.1 | Reproduces all four prebuilt images byte for byte on macOS and on Linux (Ubuntu 24.04, x86-64) | Verified |
 | `fw_flash.bin`, 17,524 B, read back from the MCU flash | Identical to the published image | Verified |
 
 ## Factory firmware
