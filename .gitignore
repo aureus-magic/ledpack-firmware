@@ -1,0 +1,29 @@
+# Build output (firmware/prebuilt/ is tracked)
+build/
+*.elf
+
+# Dumps of your own backpack hold its device ID, its Wi-Fi password, and vendor code
+backup/
+dump*/
+flash.bin
+spi.bin
+spi.part
+sram.bin
+bootrom.bin
+*.dump
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Your own pictures and captures
+*.local.*
+captures/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

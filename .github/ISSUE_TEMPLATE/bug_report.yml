@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a problem with the firmware, the driver, the tools, or the documentation.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove personal data before you post output, logs, or photos: the device ID (also on the sticker of the controller board and in the network name `YS…`), Wi-Fi names and passwords, MAC addresses, and the unique ID of the MCU. Do not attach dumps (`backup/`).
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options:
+        - Firmware
+        - Driver (driver/ledfw.py)
+        - SWD tools (tools/)
+        - Build or tests
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? For display problems, describe what the panel shows.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. python3 driver/ledfw.py live photo.png
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Python version
+      placeholder: macOS 26.3, Python 3.9.6
+    validations:
+      required: true
+  - type: dropdown
+    id: image
+    attributes:
+      label: Firmware that was running
+      options:
+        - Custom firmware from the MCU flash (fw_flash.bin)
+        - Custom firmware from SRAM (fw_test.bin, fw_ram.bin, or fw_probe.bin)
+        - Factory firmware
+        - None, or unknown
+    validations:
+      required: true
+  - type: input
+    id: programmer
+    attributes:
+      label: Programmer and OpenOCD version
+      description: Only for problems with the SWD tools. `python3 tools/swd_read.py probe` and `openocd --version` print them.
+      placeholder: ST-Link V2 clone, V2J29S7, OpenOCD 0.12.0
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The output of `python3 driver/ledfw.py info` and the full error message, without personal data.
+      render: text

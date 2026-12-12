@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/aureus-magic/ledpack-firmware/security/advisories/new
+    about: Report security problems privately, not in a public issue.
+  - name: Backpack with the factory firmware
+    url: https://github.com/aureus-magic/led-space-wifi-backpack/issues
+    about: Questions about the LED Space protocol and the driver for the factory firmware belong to the other repository.

@@ -1,0 +1,5 @@
+# LF line endings everywhere, also on Windows: checksums and shell scripts depend on them
+* text=auto eol=lf
+*.bin binary
+*.jpg binary
+*.ppm binary
