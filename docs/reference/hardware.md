@@ -330,22 +330,6 @@ eight bit planes are lit for 6,142 ticks = 56.9 µs of it. The controller board 
 add to these values. No current was measured on this unit. A forum measurement of a similar panel
 gives 1.58 A for a white picture.
 
-## Corrections to the first repository
-
-The hardware page of the first repository was written without access to the MCU. These points are
-now known:
-
-| Topic | Statement there | Fact |
-|---|---|---|
-| J4 | Holes filled with solder | Open holes; SWD confirmed |
-| J5 | Function inferred | USART2 of the MCU, 115200 baud in the factory firmware (register read) |
-| SW1 | Function not tested | Connects PA0 to GND; works as an input |
-| MCU to Wi-Fi module | UART inferred | USART1 at 230400 baud (register read) |
-| R1 G1 B1 and R2 G2 B2 | Halves inferred | Upper and lower half confirmed |
-| Buffers U1, U2 | Supply not given | 5 V measured |
-| Antenna | Molex 47950001 | The marking is 479500001 |
-| Refresh rate of the factory firmware | Not given | About 83 Hz, computed from the timer registers; see [Factory firmware](factory-firmware.md#display) |
-
 ## What isn't known
 
 - The level of BOOT0 and whether a pad reaches it.
